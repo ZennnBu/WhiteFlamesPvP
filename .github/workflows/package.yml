@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      minecraft_version:
+        description: Minecraft Java version used to generate armor textures
+        required: true
+        default: "26.1"
 
 permissions:
   contents: read
@@ -14,6 +19,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image tooling
+        run: python -m pip install Pillow
+      - name: Generate white-silver Netherite armor
+        env:
+          MC_VERSION: ${{ github.event.inputs.minecraft_version || '26.1' }}
+        run: python scripts/generate_armor.py --version "$MC_VERSION"
       - name: Create resource pack ZIP
         run: |
           mkdir -p dist
