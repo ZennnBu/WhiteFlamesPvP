@@ -1,0 +1,1 @@
+White/silver Netherite armor texture assets will be added here.

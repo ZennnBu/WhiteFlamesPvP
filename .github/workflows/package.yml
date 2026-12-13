@@ -1,0 +1,26 @@
+name: Package Resource Pack
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Create resource pack ZIP
+        run: |
+          mkdir -p dist
+          zip -r dist/WhiteFlamesPvP.zip pack.mcmeta assets README.md -x '*/.DS_Store'
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhiteFlamesPvP
+          path: dist/WhiteFlamesPvP.zip
+          if-no-files-found: error

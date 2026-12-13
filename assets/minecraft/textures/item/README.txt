@@ -1,0 +1,1 @@
+Item texture assets will be added here. Vanilla netherite sword texture is intentionally preserved.
